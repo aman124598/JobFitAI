@@ -1,6 +1,6 @@
 # JobFit AI 🎯
 
-A powerful Next.js application that uses Google's Gemini AI to analyze resumes against job descriptions and provide detailed feedback and improvement suggestions. Features a sleek **black and red dark theme** with stunning animations.
+A powerful Next.js application that uses Google's Gemini AI to analyze resumes against job descriptions and provide detailed feedback and improvement suggestions.
 
 ![JobFit AI](https://img.shields.io/badge/AI-Powered-red?style=for-the-badge&logo=google&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white)
@@ -8,26 +8,18 @@ A powerful Next.js application that uses Google's Gemini AI to analyze resumes a
 
 ## ✨ Features
 
-- **🤖 AI-Powered Analysis**: Powered by Google Gemini AI for intelligent resume evaluation
-- **📊 ATS Optimization**: Get ATS compatibility scores and optimization tips
-- **🎯 Skills Matching**: See how your skills align with job requirements
-- **📈 Visual Analytics**: Beautiful charts and graphs for data visualization
-- **🔑 Keyword Analysis**: Identify missing and matching keywords
-- **💡 Smart Suggestions**: Personalized interview tips and improvement recommendations
-- **📁 Multi-Format Support**: Upload PDF, DOC, and DOCX resume formats
-- **🌙 Dark Theme**: Sleek black and red design with smooth animations
-- **📱 Responsive**: Works seamlessly on desktop and mobile devices
-- **📊 Vercel Analytics**: Built-in analytics for tracking usage
+- **🤖 AI-Powered Analysis**: Instantly analyze your resume against any job posting using Google Gemini AI
+- Compare distinct job terms with your resume and inspect matching and missing words.
+- Upload a text-based PDF, DOCX or UTF-8 TXT (5 MB each) or paste 20 to 40,000 characters per document.
+- Enable optional Gemini coaching or choose keyword-only comparison on the app server.
+- Copy, share, download or print reports. Opt in to save the last ten reports in this browser.
 
 ## 🛠️ Tech Stack
 
 - **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: Tailwind CSS, Framer Motion
-- **AI**: Google Generative AI (Gemini 1.5)
-- **Charts**: Chart.js, react-chartjs-2
+- **Styling**: Tailwind CSS
+- **AI**: Google Gemini via REST
 - **File Processing**: PDF-Parse, Mammoth.js
-- **File Upload**: React Dropzone
-- **Analytics**: Vercel Analytics
 
 ## Getting Started
 
@@ -51,7 +43,7 @@ A powerful Next.js application that uses Google's Gemini AI to analyze resumes a
 
 3. Set up environment variables:
    ```bash
-   cp .env.local.example .env.local
+   touch .env.local
    ```
    
    Edit `.env.local` and add your Gemini API key:
@@ -75,10 +67,18 @@ A powerful Next.js application that uses Google's Gemini AI to analyze resumes a
 
 ## Usage
 
-1. **Upload Resume**: Click or drag and drop your resume file (PDF, DOC, or DOCX)
+1. **Upload Resume**: Click or drag and drop your resume file (PDF, TXT or DOCX)
 2. **Enter Job Description**: Paste the job description in the text area
 3. **Analyze**: Click the "Analyze Resume" button
 4. **Review Results**: Get detailed AI-powered feedback and suggestions
+
+### Resume builder
+
+Select **Build / edit** on the resume card. Import a text PDF, DOCX, TXT or .tex file, or start with a template. In text mode, highlight 20–3,000 characters to request an optional Gemini revision. Review the suggestion before accepting it.
+
+**LaTeX code** converts the current text to a standalone article. The browser previews common sections, lists and bold text without executing TeX. Print uses this approximation. Download the .tex source and compile it with your TeX distribution for exact layout. Keep a copy before converting to text, analyzing or refreshing. **Use resume** copies readable preview text to the analyzer.
+
+Choose **Sample JDs** on the job description card to load one of 16 roles.
 
 ## Project Structure
 
@@ -89,24 +89,22 @@ src/
 │   ├── globals.css           # Global styles
 │   ├── layout.tsx           # Root layout
 │   └── page.tsx             # Main page
-├── components/
-│   ├── ui/                  # Reusable UI components
-│   │   ├── button.tsx
-│   │   ├── file-upload.tsx
-│   │   ├── loading.tsx
-│   │   └── textarea.tsx
-│   └── analysis-results.tsx  # Results display component
+├── components/document-input.tsx
 └── lib/
-    ├── gemini.ts            # Gemini AI integration
-    ├── text-extraction.ts   # File text extraction
-    └── utils.ts             # Utility functions
+    ├── gemini.ts            # Optional feedback
+    └── match.ts             # Keyword overlap
 ```
+
+## Testing
+
+With the app running on port 3000, run `node --test analyze.test.mjs builder.test.mjs` with Node 22+. Set TEST_URL for another local port. These tests disable AI.
 
 ## Environment Variables
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `GEMINI_API_KEY` | Google Gemini AI API key | Yes |
+| `GEMINI_API_KEY` | Server-only Gemini API key | For AI feedback |
+| GEMINI_MODEL | Defaults to gemini-3.1-flash-lite | No |
 
 ## Contributing
 

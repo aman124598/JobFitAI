@@ -1,9 +1,11 @@
 # JobFit AI - Copilot Instructions
 
 ## Project Overview
+
 JobFit AI is a Next.js 15 application that uses Google's Gemini AI to analyze resumes against job descriptions. Features a black and red dark theme with Framer Motion animations.
 
 ## Tech Stack
+
 - **Framework**: Next.js 15 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS with custom dark theme
@@ -14,6 +16,7 @@ JobFit AI is a Next.js 15 application that uses Google's Gemini AI to analyze re
 - **Analytics**: Vercel Analytics
 
 ## Project Structure
+
 ```
 src/
   app/
@@ -32,6 +35,7 @@ src/
 ```
 
 ## Design System
+
 - **Theme**: Black and red dark theme
 - **Primary Color**: Red (#dc2626, red-600)
 - **Background**: Dark zinc (#0a0a0a)
@@ -39,6 +43,7 @@ src/
 - **Animations**: Smooth Framer Motion transitions
 
 ## Development Commands
+
 ```bash
 npm run dev      # Start development server
 npm run build    # Build for production
@@ -47,4 +52,5 @@ npm run lint     # Run ESLint
 ```
 
 ## Environment Variables
+
 - `GEMINI_API_KEY`: Google AI Studio API key (required)
